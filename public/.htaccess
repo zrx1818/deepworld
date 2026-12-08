@@ -1,0 +1,12 @@
+# Hostinger. Same proxy, SPA fallback and noindex that vercel.json and netlify.toml provide.
+
+# Preview site: keep it out of search engines. Remove at the real launch.
+Header set X-Robots-Tag "noindex, nofollow"
+
+RewriteEngine On
+RewriteRule ^(api|storage)/ proxy.php [L]
+
+# Single-page app: every other address serves the app.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
