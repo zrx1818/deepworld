@@ -24,9 +24,9 @@ const topics: [string, RegExp][] = [
   ["kids", /مرح|فرح|بسمة|روضة|فعالياتنا|joy|smile|events/i],
   ["orphans", /يتيم|أيتام|orphan/i],
   ["family", /أسر|عائلة|مبادرة|famil|initiative/i],
-  ["development", /تنمية|مشاريعنا|رحلتنا|develop|projects|journey/i],
-  ["contact", /تواصل|contact/i],
-  ["hope", /الأمل|عطاؤك|أثرنا|hope|giving|impact/i],
+  ["growth", /تنمية|مشاريعنا|رحلتنا|develop|projects|journey/i],
+  ["message", /تواصل|contact/i],
+  ["globe", /الأمل|عطاؤك|أثرنا|hope|giving|impact/i],
   ["team", /الإحسان|about|our /i],
 ];
 
