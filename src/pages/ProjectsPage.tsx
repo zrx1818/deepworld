@@ -21,8 +21,8 @@ interface CatalogContent {
 const num = (v: unknown) => (typeof v === "number" ? v : Number(v) || 0);
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 
-// The projects list is empty on the live site at the moment, so the item shape is
-// read defensively and should be confirmed once real projects exist.
+// Read defensively: the API names are short_description, goal_amount and
+// raised_amount, and the older spellings are kept as fallbacks.
 function toProject(raw: unknown): ProjectItem | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
@@ -32,17 +32,18 @@ function toProject(raw: unknown): ProjectItem | null {
   return {
     slug,
     title: str(r.title ?? r.name),
-    summary: str(r.summary ?? r.description),
+    summary: str(r.short_description ?? r.summary ?? r.description),
     image: typeof r.image === "string" ? r.image : null,
     category: typeof cat === "string" ? cat : cat && typeof cat === "object" ? str((cat as Record<string, unknown>).slug) : "",
-    goal: num(r.goal ?? r.target_amount ?? r.target),
-    raised: num(r.raised ?? r.raised_amount ?? r.collected),
-    urgent: Boolean(r.urgent ?? r.is_urgent),
+    goal: num(r.goal_amount ?? r.goal ?? r.target_amount ?? r.target),
+    raised: num(r.raised_amount ?? r.raised ?? r.collected),
+    urgent: Boolean(r.is_urgent ?? r.urgent),
   };
 }
 
-// Shown only while the live API has no projects. The illustrations were generated
-// in Canva and live in public/images; every entry is labelled as a sample.
+// Shown in Arabic after the real projects while the live API has only a few. The
+// illustrations were generated in Canva and live in public/images; every entry is
+// labelled as a sample.
 const samples: ProjectItem[] = sampleProjects.map((p) => ({
   slug: `sample-${p.id}`,
   title: p.title,
@@ -85,16 +86,20 @@ export function ProjectsPage() {
     return () => controller.abort();
   }, [lang, perPage]);
 
-  const showingSamples = !listLoading && items.length === 0 && lang === "ar";
+  const showingSamples = !listLoading && items.length < samples.length && lang === "ar";
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = (showingSamples ? samples : items)
-      .filter((p) => category === "all" || p.category === category)
-      .filter((p) => !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q));
-    if (sort === "progress") list.sort((a, b) => pct(b) - pct(a));
-    if (sort === "needed") list.sort((a, b) => b.goal - b.raised - (a.goal - a.raised));
-    return list;
+    const pick = (source: ProjectItem[]) => {
+      const list = source
+        .filter((p) => category === "all" || p.category === category)
+        .filter((p) => !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q));
+      if (sort === "progress") list.sort((a, b) => pct(b) - pct(a));
+      if (sort === "needed") list.sort((a, b) => b.goal - b.raised - (a.goal - a.raised));
+      return list;
+    };
+    // Real projects always come first; samples are sorted among themselves.
+    return [...pick(items), ...(showingSamples ? pick(samples) : [])];
   }, [items, showingSamples, category, query, sort]);
 
   const filtering = category !== "all" || query.trim() !== "";
@@ -142,7 +147,11 @@ export function ProjectsPage() {
               </span>
             </label>
             <motion.p key={`${visible.length}-${showingSamples}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="text-sm text-ink sm:ms-auto" aria-live="polite">
-              {showingSamples ? "لا توجد مشاريع حقيقية بعد، المعروض نماذج تجريبية" : plural("projects.count", visible.length)}
+              {!showingSamples
+                ? plural("projects.count", visible.length)
+                : items.length === 0
+                  ? "لا توجد مشاريع حقيقية بعد، المعروض نماذج تجريبية"
+                  : "المشاريع المعلَّمة «نموذج تجريبي» ليست حقيقية"}
             </motion.p>
           </motion.div>
 
