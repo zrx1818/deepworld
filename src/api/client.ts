@@ -5,10 +5,39 @@ export async function api<T>(path: string, lang: string, signal?: AbortSignal): 
     signal,
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return (await res.json()) as T;
+  // The API's photos are swapped here, where each one still sits next to its title.
+  return JSON.parse(await res.text(), function (key, value) {
+    if (key !== "image" || typeof value !== "string") return value;
+    return artFor(String(this.title ?? this.name ?? "")) ?? img(value);
+  }) as T;
 }
 
-const art = ["water", "health", "food", "education", "shelter", "orphans"];
+// Order matters: a title like "orphans in the Quran circle" takes the first match.
+const topics: [string, RegExp][] = [
+  ["quran", /قرآن|quran/i],
+  ["clothing", /ملابس|كسوة|cloth/i],
+  ["education", /تعليم|العلم|educat/i],
+  ["water", /مياه|water/i],
+  ["food", /خبز|طعام|وجبة|غذائي|food|bread|meal/i],
+  ["shelter", /خيام|إيواء|shelter|tent/i],
+  ["health", /صحة|health/i],
+  ["kids", /مرح|فرح|بسمة|روضة|joy|smile/i],
+  ["orphans", /يتيم|أيتام|orphan/i],
+  ["family", /أسر|عائلة|famil/i],
+  ["development", /تنمية|develop/i],
+  ["contact", /تواصل|contact/i],
+  ["hope", /الأمل|عطاؤك|hope|giving/i],
+  ["volunteers", /مبادرة|الإحسان|رحلتنا|مشاريعنا|فعالياتنا|about|journey|our /i],
+];
+
+/** Picks our own illustration for a title; Arabic diacritics are ignored. */
+export function artFor(title: string): string | undefined {
+  const plain = title.replace(/[ً-ْ]/g, "");
+  const topic = topics.find(([, words]) => words.test(plain));
+  return topic && `/images/${topic[0]}.webp`;
+}
+
+const art = topics.map(([name]) => name);
 
 /** The API's photos are never shown: each one maps to one of our own illustrations, the same one every time. */
 export function img(url?: string | null): string | undefined {
