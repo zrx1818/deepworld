@@ -81,8 +81,9 @@ export function PageHero({ hero, crumb }: { hero: HeroContent | undefined; crumb
       // Settle in, then keep breathing (slow Ken Burns), and lean with the pointer.
       gsap
         .timeline()
-        .fromTo(".hero-photo", { scale: 1.3 }, { scale: 1.06, duration: 1.8, ease: "power3.out" })
-        .to(".hero-photo", { scale: 1.16, duration: 14, ease: "sine.inOut", yoyo: true, repeat: -1 });
+        // Zoom stays small: the art is composed edge to edge, a deep zoom cuts it.
+        .fromTo(".hero-photo", { scale: 1.12 }, { scale: 1.02, duration: 1.8, ease: "power3.out" })
+        .to(".hero-photo", { scale: 1.05, duration: 14, ease: "sine.inOut", yoyo: true, repeat: -1 });
       const el = root.current;
       if (el) {
         const moveX = gsap.quickTo(".hero-photo", "x", { duration: 0.9, ease: "power3" });
@@ -104,11 +105,11 @@ export function PageHero({ hero, crumb }: { hero: HeroContent | undefined; crumb
   );
 
   if (!hero) return <div className="h-[70vh] bg-heading" />;
-  const pos = hero.image_focus === "left" ? "25% 30%" : hero.image_focus === "right" ? "70% 30%" : "center 30%";
+  const pos = hero.image_focus === "left" ? "25% top" : hero.image_focus === "right" ? "70% top" : "center top";
   const quote = [hero.quote_title, hero.quote_text].filter(Boolean).join(" ").replace(/\n/g, " ");
   return (
     <>
-    <section ref={root} className="relative isolate flex min-h-[560px] items-end overflow-hidden bg-heading lg:min-h-[min(80vh,780px)]">
+    <section ref={root} className="relative isolate flex min-h-[560px] items-end overflow-hidden bg-heading lg:min-h-[min(calc(100vh-8.25rem),56.25vw)]">
       {hero.image && (
         <div className="hero-drift absolute inset-0 -z-20">
           <img

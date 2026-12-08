@@ -21,13 +21,13 @@ const topics: [string, RegExp][] = [
   ["food", /خبز|طعام|وجبة|غذائي|food|bread|meal/i],
   ["shelter", /خيام|إيواء|shelter|tent/i],
   ["health", /صحة|health/i],
-  ["kids", /مرح|فرح|بسمة|روضة|joy|smile/i],
+  ["kids", /مرح|فرح|بسمة|روضة|فعالياتنا|joy|smile|events/i],
   ["orphans", /يتيم|أيتام|orphan/i],
-  ["family", /أسر|عائلة|famil/i],
-  ["development", /تنمية|develop/i],
+  ["family", /أسر|عائلة|مبادرة|famil|initiative/i],
+  ["development", /تنمية|مشاريعنا|رحلتنا|develop|projects|journey/i],
   ["contact", /تواصل|contact/i],
-  ["hope", /الأمل|عطاؤك|hope|giving/i],
-  ["volunteers", /مبادرة|الإحسان|رحلتنا|مشاريعنا|فعالياتنا|about|journey|our /i],
+  ["hope", /الأمل|عطاؤك|أثرنا|hope|giving|impact/i],
+  ["team", /الإحسان|about|our /i],
 ];
 
 /** Picks our own illustration for a title; Arabic diacritics are ignored. */
