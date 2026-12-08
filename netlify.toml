@@ -12,12 +12,6 @@
   status = 200
   force = true
 
-[[redirects]]
-  from = "/storage/*"
-  to = "https://el-ehsan.org/storage/:splat"
-  status = 200
-  force = true
-
 # Single-page app: every other address serves the app.
 [[redirects]]
   from = "/*"

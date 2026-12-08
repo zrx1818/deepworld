@@ -4,7 +4,7 @@
 Header set X-Robots-Tag "noindex, nofollow"
 
 RewriteEngine On
-RewriteRule ^(api|storage)/ proxy.php [L]
+RewriteRule ^api/ proxy.php [L]
 
 # Single-page app: every other address serves the app.
 RewriteCond %{REQUEST_FILENAME} !-f

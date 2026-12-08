@@ -5,7 +5,6 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://el-ehsan.org/api/:path*" },
-    { "source": "/storage/:path*", "destination": "https://el-ehsan.org/storage/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

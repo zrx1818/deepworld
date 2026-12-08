@@ -8,14 +8,12 @@ export async function api<T>(path: string, lang: string, signal?: AbortSignal): 
   return (await res.json()) as T;
 }
 
-/** Image URLs come back absolute; route them through the dev proxy so they load same-origin. */
+const art = ["water", "health", "food", "education", "shelter", "orphans"];
+
+/** The API's photos are never shown: each one maps to one of our own illustrations, the same one every time. */
 export function img(url?: string | null): string | undefined {
   if (!url) return undefined;
-  return url.replace(/^https?:\/\/[^/]+/, "");
-}
-
-/** Same as `img` but for a srcset string. */
-export function srcset(value?: string | null): string | undefined {
-  if (!value) return undefined;
-  return value.replace(/https?:\/\/[^/\s]+/g, "");
+  if (url.startsWith("/images/")) return url;
+  const sum = [...url].reduce((n, c) => n + c.charCodeAt(0), 0);
+  return `/images/${art[sum % art.length]}.webp`;
 }

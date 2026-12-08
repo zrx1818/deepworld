@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { img, srcset } from "../../api/client";
+import { img } from "../../api/client";
 import type { CtaContent, HeroContent } from "../../api/types";
 import { useLang } from "../../i18n/LangProvider";
 import { useDonate } from "./Layout";
@@ -113,7 +113,6 @@ export function PageHero({ hero, crumb }: { hero: HeroContent | undefined; crumb
         <div className="hero-drift absolute inset-0 -z-20">
           <img
             src={img(hero.image)}
-            srcSet={srcset(hero.image_srcset)}
             sizes="100vw"
             alt=""
             className="hero-photo h-full w-full object-cover"
@@ -176,7 +175,7 @@ export function CtaBanner({ cta }: { cta: CtaContent | undefined }) {
     <KineticBands />
     <section ref={root} className="relative isolate overflow-hidden bg-heading">
       {cta.image && (
-        <img src={img(cta.image)} srcSet={srcset(cta.image_srcset)} sizes="100vw" alt="" loading="lazy" className="cta-photo absolute inset-x-0 -inset-y-[16%] -z-20 h-[132%] w-full object-cover" />
+        <img src={img(cta.image)} sizes="100vw" alt="" loading="lazy" className="cta-photo absolute inset-x-0 -inset-y-[16%] -z-20 h-[132%] w-full object-cover" />
       )}
       <div className="absolute inset-0 -z-10 bg-footer/70" />
       <div className={`${container} py-28 text-center sm:py-40`}>

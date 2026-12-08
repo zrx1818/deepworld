@@ -4,7 +4,7 @@ import { ScrubText } from "../components/fx/Text";
 import { PinnedStatement } from "../components/type/Kinetic";
 import { EventsCarousel } from "../components/live/EventsCarousel";
 import { RevealImage } from "../components/motion/RevealImage";
-import { img, srcset } from "../api/client";
+import { img } from "../api/client";
 import type { AreasContent, CtaContent, HeroContent, IntroContent, PillarItem, StatsContent } from "../api/types";
 import { CtaBanner, Kicker, LoadState, PageHero, Reveal, SectionHeading, btnOutline, btnPrimary, container } from "../components/site/blocks";
 import { usePage } from "../hooks/usePage";
@@ -51,7 +51,7 @@ export function AboutPage() {
               <figure>
                 {intro.image && (
                   <RevealImage className="aspect-[4/5] w-full">
-                    <img src={img(intro.image)} srcSet={srcset(intro.image_srcset)} sizes="(min-width: 1024px) 50vw, 100vw" alt="" className="h-full w-full object-cover" />
+                    <img src={img(intro.image)} sizes="(min-width: 1024px) 50vw, 100vw" alt="" className="h-full w-full object-cover" />
                   </RevealImage>
                 )}
                 {intro.quote_title && (
@@ -80,7 +80,7 @@ export function AboutPage() {
 
         {story && (
           <section className="grid bg-surface lg:grid-cols-2">
-            {story.image && <img src={img(story.image)} srcSet={srcset(story.image_srcset)} sizes="50vw" alt="" loading="lazy" className="h-full min-h-[420px] w-full object-cover" />}
+            {story.image && <img src={img(story.image)} sizes="50vw" alt="" loading="lazy" className="h-full min-h-[420px] w-full object-cover" />}
             <div className="flex items-center px-6 py-20 sm:px-16">
               <Reveal>
                 {story.badge && <Kicker>{story.badge}</Kicker>}
